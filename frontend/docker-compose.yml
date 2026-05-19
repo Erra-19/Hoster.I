@@ -1,0 +1,19 @@
+services:
+  hoster-frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: hoster-frontend
+    restart: unless-stopped
+    environment:
+      - NEXT_PUBLIC_API_URL=https://panel.erri.online/api
+      - NODE_ENV=production
+    networks:
+      - webnet
+    ports:
+      - "9011:3000"
+
+networks:
+  webnet:
+    external: true
+    name: webnet

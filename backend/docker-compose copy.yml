@@ -1,0 +1,36 @@
+services:
+  hoster-backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: hoster-backend
+    restart: unless-stopped
+    environment:
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - APP_KEY=${APP_KEY}
+      - APP_URL=https://panel.erri.online
+      - DB_HOST=mysql_shared
+      - DB_DATABASE=hoster_i
+      - DB_USERNAME=erri
+      - DB_PASSWORD=${DB_PASSWORD}
+      - XENDIT_SECRET_KEY=${XENDIT_SECRET_KEY}
+      - XENDIT_PUBLIC_KEY=${XENDIT_PUBLIC_KEY}
+      - XENDIT_WEBHOOK_TOKEN=${XENDIT_WEBHOOK_TOKEN}
+      - FRONTEND_URL=https://panel.erri.online
+      - SANCTUM_STATEFUL_DOMAINS=panel.erri.online
+      - SESSION_DOMAIN=.erri.online
+    volumes:
+      - backend_storage:/var/www/html/storage
+    networks:
+      - webnet
+    ports:
+      - "9010:80"
+
+volumes:
+  backend_storage:
+
+networks:
+  webnet:
+    external: true
+    name: webnet
